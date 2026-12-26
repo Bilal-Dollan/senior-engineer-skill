@@ -1,0 +1,14 @@
+{
+  "name": "senior-engineer-stress-test",
+  "displayName": "Senior Engineer Stress Test",
+  "version": "1.0.0",
+  "description": "Makes the AI question its own risky coding decisions with you, then shows you the few lines worth reading.",
+  "author": {
+    "name": "Bilal Dollan",
+    "url": "https://github.com/Bilal-Dollan"
+  },
+  "homepage": "https://github.com/Bilal-Dollan/senior-engineer-skill",
+  "repository": "https://github.com/Bilal-Dollan/senior-engineer-skill",
+  "license": "MIT",
+  "keywords": ["code-review", "architecture", "security", "ai-agents", "devops"]
+}

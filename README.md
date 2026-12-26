@@ -39,22 +39,27 @@ error as a question.
 
 ## Install
 
-**Claude Code, for all your projects**
+**One command, for Claude Code and other agents that support skills**
+
+```bash
+npx skills add Bilal-Dollan/senior-engineer-skill
+```
+
+**By hand, for all your Claude Code projects**
 
 ```bash
 git clone https://github.com/Bilal-Dollan/senior-engineer-skill.git
 mkdir -p ~/.claude/skills
-cp -r senior-engineer-skill/.claude/skills/senior-engineer-stress-test ~/.claude/skills/
+cp -r senior-engineer-skill/skills/senior-engineer-stress-test ~/.claude/skills/
 ```
 
-**Claude Code, for one project**
-
-Copy the same folder into that project's `.claude/skills/` directory instead.
+For one project only, copy the same folder into that project's
+`.claude/skills/` directory instead.
 
 **Claude app**
 
-Zip the `senior-engineer-stress-test` folder and upload it as a custom skill.
-See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+Zip the `skills/senior-engineer-stress-test` folder and upload it as a custom
+skill. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ## Use
 
@@ -87,6 +92,11 @@ Switch at any time in plain words, such as "use light" or "go deep on this".
   data migrations.
 - It is a set of instructions, not an enforced check, so the AI may not follow
   it perfectly every time.
+
+## Privacy
+
+This plugin is one text file of instructions. It contains no scripts, hooks or
+servers, and it does not collect or send any data itself.
 
 ## Contributing
 
