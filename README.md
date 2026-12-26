@@ -1,75 +1,97 @@
 # Senior Engineer Stress Test
 
-A [Claude Code](https://claude.com/claude-code) skill that makes you actively
-understand and own every consequential decision an AI makes while generating
-code, infrastructure, or architecture on your behalf — instead of passively
-accepting the output.
+A skill for [Claude Code](https://claude.com/claude-code) and Claude that keeps
+you in charge of the code your AI writes.
 
-It works like a senior engineer looking over your shoulder: the AI still
-writes the code, designs the infra, and picks the libraries, but at the
-points where it makes a real judgment call, it stops and makes you engage
-with that call before moving on. The goal isn't a tutoring curriculum — it's
-that you're never left saying "the AI did this and I don't know why."
+AI agents can produce thousands of lines per change. Nobody reads all of it,
+but someone is still responsible when it breaks. This skill makes the AI act
+like a senior engineer reviewing its own work with you. It asks about the few
+decisions that matter, then points you to the few lines worth reading.
 
 ## What it does
 
-Rather than quizzing on trivia or interrupting constantly, the skill tracks
-the actual forks in the AI's reasoning as it works, and only surfaces the
-ones that matter:
+**Before and during the work,** it asks about a decision only when there was a
+real alternative and the choice is:
 
-- **A real fork existed** — there were genuine alternatives, not just one
-  sane choice.
-- **It has real consequences** — meaningful blast radius, or it's hard to
-  reverse later (schema shape, a new project-wide dependency, a pattern
-  that will get copied many times over).
-- **It's precedent-setting** — the first instance of a pattern, not the
-  21st copy of one already established.
+- hard to undo (schema, migrations, public APIs)
+- dangerous if wrong (permissions, tenant separation, money, deletion, secrets)
+- a pattern that will be copied many times
+- a close call between two options
 
-When a decision clears that bar, the AI pauses with either:
+It asks about consequences, not trivia:
 
-- A **judgment-call check** — "I used X instead of Y here, why do you think
-  I did that?" — so you own the reasoning, not just the result.
-- A **self-correction** — "Actually, X was the wrong call because Y, fixing
-  it now" — a plain correctness signal, not a quiz.
+> Before I create the tables: I plan to keep all tenants in the same tables
+> with a `tenant_id` column, not a separate schema for each. If one developer
+> forgets the tenant filter in one payroll query, what does the customer see?
 
-Low-stakes forks get a single droppable line you can engage with or ignore;
-high-stakes, precedent-setting ones get a full stop before the AI continues.
+"I don't know" is a fine answer. It explains the risk in plain language,
+recommends an option and moves on.
 
-## Installation
+**When it makes a mistake,** it says so and fixes it. It never disguises an
+error as a question.
 
-Clone this repo and copy the `.claude/skills/senior-engineer-stress-test`
-directory into your own project's (or user-level) `.claude/skills/`
-directory:
+**At the end,** it gives a short danger review:
+
+- the lines to read yourself, and what happens if they are wrong
+- the decisions that were made
+- what was tested and what was not
+- one or two quick checks to try by hand
+
+## Install
+
+**Claude Code, for all your projects**
 
 ```bash
 git clone https://github.com/Bilal-Dollan/senior-engineer-skill.git
-cp -r senior-engineer-skill/.claude/skills/senior-engineer-stress-test \
-  /path/to/your/project/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -r senior-engineer-skill/.claude/skills/senior-engineer-stress-test ~/.claude/skills/
 ```
 
-## Usage
+**Claude Code, for one project**
 
-Once installed, Claude Code will load the skill automatically whenever it's
-about to make a non-obvious judgment call — while writing code, designing
-architecture, writing infrastructure-as-code, choosing a library, or
-structuring a project.
+Copy the same folder into that project's `.claude/skills/` directory instead.
 
-On first use, it will ask which mode you want:
+**Claude app**
 
-| Preset | Frequency | Style | Scope |
-|---|---|---|---|
-| **Learning mode** | High — quizzes most real forks | Blocking | Architecture down to line-level choices |
-| **Senior review mode** (default) | Low — only high blast-radius / precedent-setting forks | Non-blocking for minor ones | Architecture and project-shaping decisions only |
-| **Silent** | None for judgment calls | — | Self-corrections still surface |
+Zip the `senior-engineer-stress-test` folder and upload it as a custom skill.
+See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
-Your choice is remembered for the rest of the session (or permanently, if
-you say so), so you won't be asked again on every task.
+## Use
+
+Name it when you give a task:
+
+> Use the senior-engineer-stress-test skill. Add an endpoint that lets HR
+> approve leave requests.
+
+Claude can also load it by itself for coding tasks. To use it for every change
+in a project, add this to the project's `CLAUDE.md`:
+
+> For any code change, use the senior-engineer-stress-test skill with the
+> normal preset.
+
+## Presets
+
+Switch at any time in plain words, such as "use light" or "go deep on this".
+
+| Preset | Questions per task | Waits for your answer? |
+|---|---|---|
+| **off** | None | No, but you still get the danger review |
+| **light** | At most 1 | Only for hard-to-undo decisions |
+| **normal** (default) | At most 3 | Only for hard-to-undo decisions |
+| **deep** | Every decision that matters | Yes, for all of them |
+
+## Limits
+
+- It does not replace tests or code review. The AI chooses which lines to show
+  you, so it can miss one. Keep automated tests for permissions, money and
+  data migrations.
+- It is a set of instructions, not an enforced check, so the AI may not follow
+  it perfectly every time.
 
 ## Contributing
 
-Issues and pull requests are welcome — whether that's refining the
-heuristics for what counts as a "real fork," adjusting the presets, or
-sharing how the skill behaves in practice.
+Issues and pull requests are welcome. The most useful reports are a question
+that felt pointless, or a risky decision it failed to ask about.
 
 ## License
 
