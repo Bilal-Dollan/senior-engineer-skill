@@ -68,6 +68,12 @@ Name it when you give a task:
 > Use the senior-engineer-stress-test skill. Add an endpoint that lets HR
 > approve leave requests.
 
+> Use the stress test skill in deep mode. Design the database tables for a
+> payroll module used by several companies.
+
+> Use the stress test skill, light. Round the total in this payment function
+> up to the nearest 10.
+
 Claude can also load it by itself for coding tasks. To use it for every change
 in a project, add this to the project's `CLAUDE.md`:
 
@@ -85,6 +91,15 @@ Switch at any time in plain words, such as "use light" or "go deep on this".
 | **normal** (default) | At most 3 | Only for hard-to-undo decisions |
 | **deep** | Every decision that matters | Yes, for all of them |
 
+## Troubleshooting
+
+- **It didn't start:** name the skill in your request, or add the `CLAUDE.md`
+  line above.
+- **Too many questions:** say "use light" or "stress test off".
+- **It missed a risky change:** ask "do the danger review for this change",
+  then [open an issue](https://github.com/Bilal-Dollan/senior-engineer-skill/issues)
+  so the rules can be improved.
+
 ## Limits
 
 - It does not replace tests or code review. The AI chooses which lines to show
@@ -95,7 +110,7 @@ Switch at any time in plain words, such as "use light" or "go deep on this".
 
 ## Privacy
 
-This plugin is one text file of instructions. It contains no scripts, hooks or
+The skill is one text file of instructions. The plugin contains no scripts, hooks or
 servers, and it does not collect or send any data itself.
 
 ## Contributing
