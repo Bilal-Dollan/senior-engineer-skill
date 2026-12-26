@@ -10,5 +10,13 @@
   "homepage": "https://github.com/Bilal-Dollan/senior-engineer-skill",
   "repository": "https://github.com/Bilal-Dollan/senior-engineer-skill",
   "license": "MIT",
-  "keywords": ["code-review", "architecture", "security", "ai-agents", "devops"]
+  "keywords": [
+    "code-review",
+    "architecture",
+    "security",
+    "ai-agents",
+    "devops"
+  ],
+  "supportUrl": "https://github.com/Bilal-Dollan/senior-engineer-skill/issues",
+  "documentationUrl": "https://github.com/Bilal-Dollan/senior-engineer-skill#readme"
 }
