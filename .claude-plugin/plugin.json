@@ -1,7 +1,7 @@
 {
   "name": "senior-engineer-stress-test",
   "displayName": "Senior Engineer Stress Test",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Makes the AI question its own risky coding decisions with you, then shows you the few lines worth reading.",
   "author": {
     "name": "Bilal Dollan",

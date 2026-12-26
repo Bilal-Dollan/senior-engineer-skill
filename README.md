@@ -36,14 +36,6 @@ error as a question.
 - what was tested and what was not
 - one or two quick checks to try by hand
 
-## Install
-
-Add it from the Claude plugin directory once it is listed there.
-
-You can also download this repository and add the
-`senior-engineer-stress-test` folder as a custom skill. The steps are in
-[Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
-
 ## Use
 
 Name it when you give a task:
