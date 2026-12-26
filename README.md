@@ -1,9 +1,8 @@
 # Senior Engineer Stress Test
 
-A skill for [Claude Code](https://claude.com/claude-code) and Claude that keeps
-you in charge of the code your AI writes.
+A skill for Claude that keeps you in charge of the code your AI writes.
 
-AI agents can produce thousands of lines per change. Nobody reads all of it,
+AI tools can produce thousands of lines per change. Nobody reads all of it,
 but someone is still responsible when it breaks. This skill makes the AI act
 like a senior engineer reviewing its own work with you. It asks about the few
 decisions that matter, then points you to the few lines worth reading.
@@ -39,27 +38,11 @@ error as a question.
 
 ## Install
 
-**One command, for Claude Code and other agents that support skills**
+Add it from the Claude plugin directory once it is listed there.
 
-```bash
-npx skills add Bilal-Dollan/senior-engineer-skill
-```
-
-**By hand, for all your Claude Code projects**
-
-```bash
-git clone https://github.com/Bilal-Dollan/senior-engineer-skill.git
-mkdir -p ~/.claude/skills
-cp -r senior-engineer-skill/skills/senior-engineer-stress-test ~/.claude/skills/
-```
-
-For one project only, copy the same folder into that project's
-`.claude/skills/` directory instead.
-
-**Claude app**
-
-Zip the `skills/senior-engineer-stress-test` folder and upload it as a custom
-skill. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+You can also download this repository and add the
+`senior-engineer-stress-test` folder as a custom skill. The steps are in
+[Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ## Use
 
@@ -75,7 +58,7 @@ Name it when you give a task:
 > up to the nearest 10.
 
 Claude can also load it by itself for coding tasks. To use it for every change
-in a project, add this to the project's `CLAUDE.md`:
+in a project, add this to the project's instructions:
 
 > For any code change, use the senior-engineer-stress-test skill with the
 > normal preset.
@@ -93,8 +76,8 @@ Switch at any time in plain words, such as "use light" or "go deep on this".
 
 ## Troubleshooting
 
-- **It didn't start:** name the skill in your request, or add the `CLAUDE.md`
-  line above.
+- **It didn't start:** name the skill in your request, or add the line above
+  to the project's instructions.
 - **Too many questions:** say "use light" or "stress test off".
 - **It missed a risky change:** ask "do the danger review for this change",
   then [open an issue](https://github.com/Bilal-Dollan/senior-engineer-skill/issues)
@@ -110,8 +93,8 @@ Switch at any time in plain words, such as "use light" or "go deep on this".
 
 ## Privacy
 
-The skill is one text file of instructions. The plugin contains no scripts, hooks or
-servers, and it does not collect or send any data itself.
+The skill is one text file of instructions. The plugin runs no
+code of its own, and it does not collect or send any data itself.
 
 ## Contributing
 
